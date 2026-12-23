@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sibin Zion C | Data Science Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{--ink:#171a17;--paper:#f4f2ec;--card:#fffdf8;--green:#1f7a4d;--muted:#5d625d;--line:#d8d5cb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+a{color:inherit}.sr-only{position:absolute}
+.site-header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1200px;margin:auto;padding:12px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand-mark{font-weight:900;text-decoration:none}
+.primary-nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
+.nav-link{text-decoration:none;padding:4px 9px;border-radius:99px}.nav-link.is-active{background:var(--green);color:#fff}
+.nav-sep{color:var(--line)}.nav-toggle{display:none}
+.section{padding:80px 20px;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.container{max-width:1100px;margin:auto}
+.cover-section{min-height:85vh;display:flex;align-items:center}.cover-inner{width:100%}
+.cover-title{font-size:clamp(56px,14vw,170px);font-weight:900;margin:0;line-height:1;letter-spacing:-.04em}
+.cover-name{font-size:28px;font-weight:700;margin-bottom:0}
+.cover-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:60px}
+.display-heading{font-size:clamp(34px,6vw,64px);font-weight:900;line-height:1.05;margin:0 0 20px;text-transform:uppercase}
+.split-profile,.split-education,.section-header-split,.skills-top,.contact-layout,.thank-you-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.lead-role,.band-kicker,.num{color:var(--green);font-weight:700}
+.portrait-frame{margin:0;text-align:center}
+.portrait-frame img,.initials{width:100%;max-width:340px;aspect-ratio:4/5;object-fit:cover;border-radius:12px;margin:auto}
+.initials{display:flex;align-items:center;justify-content:center;background:var(--green);color:#fff;font-size:80px;font-weight:900}
+.goals-grid,.numbered-grid,.projects-grid,.skills-grid,.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}.card h3{margin:6px 0;line-height:1.3}
+.num{font-size:40px;font-weight:900}
+.tech-list{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.tech-list li{border:1px solid var(--green);border-radius:99px;padding:2px 12px;font-size:13px}
+.intern{display:grid;grid-template-columns:70px 1fr;gap:20px;border-top:1px solid var(--line);padding:24px 0}
+.intern .num{writing-mode:vertical-rl;transform:rotate(180deg);font-size:32px}
+button{font:inherit;cursor:pointer;background:var(--green);color:#fff;border:0;border-radius:99px;padding:8px 18px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal-backdrop[hidden]{display:none}
+.modal-panel{background:var(--card);border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:26px}
+.modal-header{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.contact-links-col a,.contact-links-col span{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;overflow-wrap:anywhere}
+@media(max-width:760px){
+.split-profile,.split-education,.section-header-split,.skills-top,.contact-layout,.thank-you-grid{grid-template-columns:1fr;gap:16px}
+.nav-toggle{display:block;background:none;padding:6px}.nav-toggle span{display:block;width:22px;height:2px;margin:5px;background:var(--ink)}
+.primary-nav{display:none;width:100%;flex-direction:column;align-items:flex-start}.primary-nav.open{display:flex}.nav-sep{display:none}}
+</style>
+<!-- Your own stylesheet loads last, so it overrides the built-in styles -->
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<svg class="sr-only" aria-hidden="true" width="0" height="0">
+  <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="7" result="noise" /><feDiffuseLighting in="noise" lighting-color="#ffffff" surfaceScale="1.6" result="lit"><feDistantLight azimuth="45" elevation="60" /></feDiffuseLighting></filter>
+</svg>
+<div class="paper-backdrop" aria-hidden="true"></div>
+
+<header class="site-header" id="site-header"><div class="header-inner">
+<a href="#cover" class="brand-mark" id="brand-mark">Portfolio.</a>
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+<nav class="primary-nav" id="primary-nav" aria-label="Portfolio sections"><a href="#personal-profile" class="nav-link is-active" data-section="personal-profile">Personal profile</a><span class="nav-sep" aria-hidden="true">|</span><a href="#academic-goals" class="nav-link" data-section="academic-goals">Academic goals</a><span class="nav-sep" aria-hidden="true">|</span><a href="#education" class="nav-link" data-section="education">Education</a><span class="nav-sep" aria-hidden="true">|</span><a href="#area-of-interest" class="nav-link" data-section="area-of-interest">Area of interest</a><span class="nav-sep" aria-hidden="true">|</span><a href="#featured-projects" class="nav-link" data-section="featured-projects">Featured projects</a><span class="nav-sep" aria-hidden="true">|</span><a href="#technical-skills" class="nav-link" data-section="technical-skills">Technical skills</a><span class="nav-sep" aria-hidden="true">|</span><a href="#internships" class="nav-link" data-section="internships">Internships</a><span class="nav-sep" aria-hidden="true">|</span><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a><span class="nav-sep" aria-hidden="true">|</span><a href="#contact-me" class="nav-link" data-section="contact-me">Contact me</a></nav>
+</div></header>
+
+<main>
+<section id="cover" class="section cover-section"><div class="container cover-inner">
+<h1 class="cover-title">Portfolio.</h1>
+<div class="cover-meta"><p class="cover-name" id="cover-name">Sibin Zion C</p><p class="cover-tagline" id="cover-tagline">Data Science Undergraduate &bull; Amrita Vishwa Vidyapeetham</p></div>
+<div class="cover-footer"><span class="cover-url" id="cover-url">Coimbatore, India</span><a href="#personal-profile" class="cover-scroll-link">Explore Profile &darr;</a></div>
+</div></section>
+
+<section id="personal-profile" class="section" data-observe><div class="container split-profile">
+<div class="profile-copy">
+<h2 class="display-heading">Personal<br />Profile</h2>
+<h3 class="sub-heading" id="profile-greeting">I'm Sibin Zion C</h3>
+<p class="lead-role" id="profile-role">Integrated M.Sc. Data Science &bull; Amrita Vishwa Vidyapeetham</p>
+<div class="body-stack" id="profile-about">
+<p>I am a Data Science undergraduate with hands-on experience in machine learning, NLP and statistical modelling across end-to-end ML pipelines.</p>
+<p>I work with Python, Scikit-learn, Power BI, Tableau and SQL, and have completed industry job simulations with Deloitte and Tata iQ. I enjoy building ML-powered solutions that solve real problems at scale.</p>
+</div></div>
+<div class="profile-media"><figure class="portrait-frame">
+<img id="profile-image" src="assets/sibin_image.jpeg" alt="Sibin Zion C" />
+<figcaption class="portrait-caption" id="profile-caption">Sibin Zion C</figcaption>
+</figure></div>
+</div></section>
+
+<section id="academic-goals" class="section" data-observe><div class="container">
+<div class="section-header-split"><h2 class="display-heading">Academic<br />Goals</h2><p class="section-intro" id="goals-intro">Where I am headed with my studies.</p></div>
+<div class="goals-grid" id="goals-list"><article class="card"><span class="num">01</span><h3>Master the foundations</h3><p>Build depth in statistical inference, multivariate statistics, probability, regression and optimisation through my Integrated M.Sc.</p></article><article class="card"><span class="num">02</span><h3>Build end-to-end ML</h3><p>Take machine learning work from data cleaning and feature extraction through to evaluation and clear reporting.</p></article><article class="card"><span class="num">03</span><h3>Solve real problems</h3><p>Create ML-powered solutions that solve real problems at scale.</p></article></div>
+</div></section>
+
+<section id="education" class="section" data-observe><div class="container split-education">
+<div class="edu-left"><div class="editorial-band"><span class="band-kicker" id="edu-kicker">Academic Background</span><p class="band-note" id="edu-highlight">CGPA 9.26</p></div><h2 class="display-heading">Education</h2></div>
+<div class="edu-right" id="education-list"><article class="card">
+<h3>Integrated M.Sc. in Data Science</h3><p>Amrita Vishwa Vidyapeetham, Coimbatore<br><span class="lead-role">2023 – Expected 2028 &bull; CGPA 9.26</span></p>
+<h4>Relevant Coursework</h4><ul class="tech-list"><li>Statistical Inference Theory</li><li>Multivariate Statistics</li><li>Data Structures</li><li>Design and Analysis of Algorithms</li><li>Database Management Systems</li><li>Machine Learning</li><li>Probability Theory</li><li>Regression Analysis</li><li>Optimization Techniques</li><li>Data Visualization</li><li>Computer Networks</li><li>Operating Systems</li></ul></article></div>
+</div></section>
+
+<section id="area-of-interest" class="section" data-observe><div class="container">
+<div class="section-header-split"><h2 class="display-heading">Area of<br />Interest</h2><p class="section-intro" id="interest-intro">The fields I spend most of my time on.</p></div>
+<div class="numbered-grid" id="interest-list"><article class="card"><span class="num">01</span><h3>Machine Learning</h3><p>Classification, regression and model benchmarking.</p></article><article class="card"><span class="num">02</span><h3>Natural Language Processing</h3><p>Sentiment analysis, topic modelling and text pipelines.</p></article><article class="card"><span class="num">03</span><h3>Statistical Modelling</h3><p>Inference, regression and exploratory data analysis.</p></article><article class="card"><span class="num">04</span><h3>Data Visualisation &amp; BI</h3><p>Dashboards and visual stories with Power BI and Tableau.</p></article></div>
+</div></section>
+
+<section id="featured-projects" class="section" data-observe><div class="container">
+<div class="section-header-split"><h2 class="display-heading">Featured<br />Projects</h2><p class="section-intro">Open any project to see its <strong>Project Overview</strong>, <strong>Tech Stack</strong>, <strong>Methodology</strong> and <strong>Result</strong>.</p></div>
+<div class="projects-grid" id="projects-grid"><article class="card project">
+<span class="num">01</span><h3>ML Model Benchmarking</h3><p>Classification &amp; Regression Case Study</p>
+<button type="button" class="open-project">View details</button>
+<template><h4>Project Overview</h4><p>A comparison of five machine learning algorithms on the Obesity Classification and LungCap datasets.</p><h4>Tech Stack</h4><ul class="tech-list"><li>Python</li><li>Scikit-learn</li><li>KNN</li><li>SVM</li><li>Decision Tree</li><li>Random Forest</li><li>Gradient Boosting</li></ul><h4>Methodology</h4><p>Benchmarked KNN, SVM, Decision Tree, Random Forest and Gradient Boosting, evaluating with Accuracy, F1 Score and ROC-AUC for classification, and RMSE and R² for regression.</p><h4>Result</h4><p>SVM achieved the best classification accuracy, at 95%.</p></template>
+</article><article class="card project">
+<span class="num">02</span><h3>Dairy Procurement Management System</h3><p>Relational Database Design</p>
+<button type="button" class="open-project">View details</button>
+<template><h4>Project Overview</h4><p>A database for managing a dairy procurement workflow.</p><h4>Tech Stack</h4><ul class="tech-list"><li>MySQL</li><li>SQL</li><li>Database Design</li><li>Normalisation</li></ul><h4>Methodology</h4><p>Modelled suppliers, inventory and transactions as entities in a normalised relational schema, with structured queries for data retrieval and management.</p><h4>Result</h4><p>A normalised database that supports retrieval and management of procurement data.</p></template>
+</article><article class="card project">
+<span class="num">03</span><h3>Disability in Academia</h3><p>NLP &amp; MCDM · Ongoing</p>
+<button type="button" class="open-project">View details</button>
+<template><h4>Project Overview</h4><p>A study of disability-related academic challenges using Reddit comments.</p><h4>Tech Stack</h4><ul class="tech-list"><li>Python</li><li>NLP</li><li>Sentiment Analysis</li><li>Topic Modelling</li><li>TOPSIS</li></ul><h4>Methodology</h4><p>Preprocessing with tokenisation, cleaning and feature extraction, followed by sentiment analysis and topic modelling. A TOPSIS-based multi-criteria framework is being integrated to rank the challenges.</p><h4>Result</h4><p>Work in progress: ranking and evaluation of the challenges is currently being built.</p></template>
+</article></div>
+</div></section>
+
+<section id="technical-skills" class="section" data-observe><div class="container">
+<div class="skills-top"><h2 class="display-heading">Technical<br />Skills</h2><p class="section-intro" id="skills-intro">Languages, libraries and tools I work with.</p></div>
+<div class="skills-grid" id="skills-grid"><div class="card"><h3>Programming</h3><ul class="tech-list"><li>Python</li><li>SQL</li><li>R</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>C++ (Basics)</li></ul></div><div class="card"><h3>ML &amp; Data Science</h3><ul class="tech-list"><li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>Machine Learning</li><li>NLP</li><li>Statistical Modelling</li><li>EDA</li></ul></div><div class="card"><h3>Visualisation &amp; BI</h3><ul class="tech-list"><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>Seaborn</li></ul></div><div class="card"><h3>Tools &amp; Platforms</h3><ul class="tech-list"><li>Figma</li><li>React</li><li>Node.js</li><li>VS Code</li><li>Kaggle</li><li>Excel</li><li>MongoDB</li><li>MySQL</li></ul></div><div class="card"><h3>Soft Skills</h3><ul class="tech-list"><li>Problem Solving</li><li>Creative Thinking</li><li>Leadership</li><li>Time Management</li></ul></div></div>
+</div></section>
+
+<section id="internships" class="section" data-observe><div class="container">
+<div class="section-header-split"><h2 class="display-heading">Internships</h2><p class="section-intro" id="internships-intro">Internship, traineeship and virtual job simulations.</p></div>
+<div class="internships-list" id="internships-list"><article class="intern"><span class="num">2024</span><div><h3>Data Analytics Summer Intern</h3><p class="lead-role">Coimbatore Institute of Technology · Aug 2024</p></div></article><article class="intern"><span class="num">2025</span><div><h3>Trainee: UI/UX, Full Stack &amp; Data Analytics</h3><p class="lead-role">Maiyyam Foundation · Jan – Jun 2025</p><ul><li>Designed and replicated industry-standard UI interfaces in Figma</li><li>Developed interactive dashboards in Power BI</li><li>Built full-stack web applications with React, Node.js and MongoDB</li></ul></div></article><article class="intern"><span class="num">2025</span><div><h3>Virtual Job Simulation</h3><p class="lead-role">Deloitte (Forage) · Jun – Jul 2025</p><ul><li>Analysed JSON telemetry datasets from manufacturing units to identify high-risk machines and locations contributing to operational failures</li></ul></div></article><article class="intern"><span class="num">2025</span><div><h3>Virtual Job Simulation</h3><p class="lead-role">Tata iQ (Forage) · Jun – Jul 2025</p><ul><li>Performed EDA on financial delinquency datasets, delivering data-driven insights and ethical recommendations for risk assessment</li></ul></div></article></div>
+</div></section>
+
+<section id="certifications" class="section" data-observe><div class="container">
+<div class="certs-heading-row"><h2 class="display-heading">Certifications</h2></div>
+<div class="certs-grid" id="certifications-grid"><article class="card"><h3>Data Analytics Summer Intern</h3><p>Coimbatore Institute of Technology<br><span class="lead-role">Aug 2024</span></p></article><article class="card"><h3>Basic Excel Skills</h3><p>AVVP (CIR)<br><span class="lead-role">Dec 2024</span></p></article><article class="card"><h3>Traineeship: UI/UX, Full Stack, Data Analytics</h3><p>Maiyyam Foundation<br><span class="lead-role">Jun 2025</span></p></article><article class="card"><h3>GenAI-Powered Data Analytics Simulation</h3><p>Tata iQ via Forage<br><span class="lead-role">Jul 2025</span></p></article></div>
+</div></section>
+
+<section id="contact-me" class="section contact-section" data-observe><div class="container contact-layout">
+<div class="contact-title-col"><h2 class="display-heading">Contact<br />Me</h2><p class="contact-note" id="contact-note">Open to conversations about data science and ML opportunities.</p></div>
+<div class="contact-links-col" id="contact-links">
+<a href="mailto:sibinzionc0727@gmail.com">sibinzionc0727@gmail.com</a>
+<span id="linkedin-link">LinkedIn</span>
+<span id="github-link">GitHub</span>
+<span>Coimbatore, India</span>
+</div></div></section>
+
+<section class="section thank-you-section"><div class="container thank-you-grid">
+<div><h2 class="display-heading">Thank<br />You</h2></div>
+<div class="thank-you-meta"><p id="footer-note">Thanks for reading my portfolio.</p><a href="#cover" class="back-to-top">Back to top &uarr;</a></div>
+</div></section>
+</main>
+
+<div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>
+<div class="modal-panel">
+<div class="modal-header"><div><span class="modal-index num" id="modal-project-index"></span><h3 class="modal-title" id="modal-project-title"></h3><p class="modal-subtitle" id="modal-project-subtitle"></p></div>
+<button type="button" class="modal-close" id="modal-close" aria-label="Close project details">&times;</button></div>
+<div class="modal-body" id="modal-body"></div>
+<div class="modal-footer" id="modal-links"></div>
+</div></div>
+
+<script>
+// Profile links from the resume.
+const LINKS = { linkedin: "https://www.linkedin.com/in/sibin-zion-c-ds/", github: "https://github.com/SibinZion07" };
+for (const [key, url] of Object.entries(LINKS)) {
+  const el = document.getElementById(key + "-link");
+  if (!url) continue;
+  const a = document.createElement("a");
+  a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = el.textContent;
+  el.replaceWith(a);
+}
+const img = document.getElementById("profile-image");
+const useInitials = () => { const d = document.createElement("div"); d.className = "initials"; d.textContent = "SZ"; img.replaceWith(d); };
+img.addEventListener("error", useInitials);
+if (img.complete && !img.naturalWidth) useInitials();
+
+const modal = document.getElementById("project-modal");
+let opener;
+const closeModal = () => { modal.hidden = true; opener && opener.focus(); };
+document.querySelectorAll(".open-project").forEach(btn => btn.addEventListener("click", () => {
+  const card = btn.closest(".project");
+  opener = btn;
+  document.getElementById("modal-project-index").textContent = card.querySelector(".num").textContent;
+  document.getElementById("modal-project-title").textContent = card.querySelector("h3").textContent;
+  document.getElementById("modal-project-subtitle").textContent = card.querySelector("p").textContent;
+  document.getElementById("modal-body").replaceChildren(card.querySelector("template").content.cloneNode(true));
+  document.getElementById("modal-links").innerHTML = ["01", "02"].includes(card.querySelector(".num").textContent)
+    ? '<a href="' + LINKS.github + '" target="_blank" rel="noopener">View on GitHub</a>' : "";
+  modal.hidden = false;
+  document.getElementById("modal-close").focus();
+}));
+document.getElementById("modal-close").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+const toggle = document.getElementById("nav-toggle"), menu = document.getElementById("primary-nav");
+toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", menu.classList.toggle("open")));
+const links = document.querySelectorAll(".nav-link");
+links.forEach(l => l.addEventListener("click", () => { menu.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }));
+const observer = new IntersectionObserver(entries => entries.forEach(en => {
+  if (en.isIntersecting) links.forEach(l => l.classList.toggle("is-active", l.dataset.section === en.target.id));
+}), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("[data-observe]").forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
