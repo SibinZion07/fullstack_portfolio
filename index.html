@@ -103,17 +103,17 @@ button{font:inherit;cursor:pointer;background:var(--green);color:#fff;border:0;b
 </div></section>
 
 <section id="featured-projects" class="section" data-observe><div class="container">
-<div class="section-header-split"><h2 class="display-heading">Featured<br />Projects</h2><p class="section-intro">Open any project to see its <strong>Project Overview</strong>, <strong>Tech Stack</strong>, <strong>Methodology</strong> and <strong>Result</strong>.</p></div>
-<div class="projects-grid" id="projects-grid"><article class="card project">
-<span class="num">01</span><h3>ML Model Benchmarking</h3><p>Classification &amp; Regression Case Study</p>
+<div class="section-header-split"><h2 class="display-heading">Featured<br />Projects</h2><p class="section-intro" id="projects-intro">Open any project to see its <strong>Project Overview</strong>, <strong>Tech Stack</strong>, <strong>Methodology</strong> and <strong>Result</strong>.</p></div>
+<div class="projects-grid" id="projects-grid"><article class="card project" data-project-id="1">
+<div class="project-card-top"><span class="num">01</span><span class="project-views" data-views-badge hidden>0 views</span></div><h3>ML Model Benchmarking</h3><p>Classification &amp; Regression Case Study</p>
 <button type="button" class="open-project">View details</button>
 <template><h4>Project Overview</h4><p>A comparison of five machine learning algorithms on the Obesity Classification and LungCap datasets.</p><h4>Tech Stack</h4><ul class="tech-list"><li>Python</li><li>Scikit-learn</li><li>KNN</li><li>SVM</li><li>Decision Tree</li><li>Random Forest</li><li>Gradient Boosting</li></ul><h4>Methodology</h4><p>Benchmarked KNN, SVM, Decision Tree, Random Forest and Gradient Boosting, evaluating with Accuracy, F1 Score and ROC-AUC for classification, and RMSE and R² for regression.</p><h4>Result</h4><p>SVM achieved the best classification accuracy, at 95%.</p></template>
-</article><article class="card project">
-<span class="num">02</span><h3>Dairy Procurement Management System</h3><p>Relational Database Design</p>
+</article><article class="card project" data-project-id="2">
+<div class="project-card-top"><span class="num">02</span><span class="project-views" data-views-badge hidden>0 views</span></div><h3>Dairy Procurement Management System</h3><p>Relational Database Design</p>
 <button type="button" class="open-project">View details</button>
 <template><h4>Project Overview</h4><p>A database for managing a dairy procurement workflow.</p><h4>Tech Stack</h4><ul class="tech-list"><li>MySQL</li><li>SQL</li><li>Database Design</li><li>Normalisation</li></ul><h4>Methodology</h4><p>Modelled suppliers, inventory and transactions as entities in a normalised relational schema, with structured queries for data retrieval and management.</p><h4>Result</h4><p>A normalised database that supports retrieval and management of procurement data.</p></template>
-</article><article class="card project">
-<span class="num">03</span><h3>Disability in Academia</h3><p>NLP &amp; MCDM · Ongoing</p>
+</article><article class="card project" data-project-id="3">
+<div class="project-card-top"><span class="num">03</span><span class="project-views" data-views-badge hidden>0 views</span></div><h3>Disability in Academia</h3><p>NLP &amp; MCDM · Ongoing</p>
 <button type="button" class="open-project">View details</button>
 <template><h4>Project Overview</h4><p>A study of disability-related academic challenges using Reddit comments.</p><h4>Tech Stack</h4><ul class="tech-list"><li>Python</li><li>NLP</li><li>Sentiment Analysis</li><li>Topic Modelling</li><li>TOPSIS</li></ul><h4>Methodology</h4><p>Preprocessing with tokenisation, cleaning and feature extraction, followed by sentiment analysis and topic modelling. A TOPSIS-based multi-criteria framework is being integrated to rank the challenges.</p><h4>Result</h4><p>Work in progress: ranking and evaluation of the challenges is currently being built.</p></template>
 </article></div>
@@ -135,70 +135,66 @@ button{font:inherit;cursor:pointer;background:var(--green);color:#fff;border:0;b
 </div></section>
 
 <section id="contact-me" class="section contact-section" data-observe><div class="container contact-layout">
-<div class="contact-title-col"><h2 class="display-heading">Contact<br />Me</h2><p class="contact-note" id="contact-note">Open to conversations about data science and ML opportunities.</p></div>
-<div class="contact-links-col" id="contact-links">
-<a href="mailto:sibinzionc0727@gmail.com">sibinzionc0727@gmail.com</a>
-<span id="linkedin-link">LinkedIn</span>
-<span id="github-link">GitHub</span>
-<span>Coimbatore, India</span>
-</div></div></section>
+<div class="contact-title-col">
+  <h2 class="display-heading">Contact<br />Me</h2>
+  <p class="contact-note" id="contact-note">Open to conversations about data science and ML opportunities.</p>
+  <div class="contact-links-col" id="contact-links">
+    <a href="mailto:sibinzionc0727@gmail.com">sibinzionc0727@gmail.com</a>
+    <a id="linkedin-link" href="https://www.linkedin.com/in/sibin-zion-c-ds/" target="_blank" rel="noopener">LinkedIn</a>
+    <a id="github-link" href="https://github.com/SibinZion07" target="_blank" rel="noopener">GitHub</a>
+    <span id="contact-location">Coimbatore, India</span>
+  </div>
+</div>
+<div class="contact-form-col">
+  <form id="contact-form" class="card contact-form" novalidate>
+    <h3>Send a Message</h3>
+    <div class="form-grid">
+      <label class="field-group">
+        <span>Your Name</span>
+        <input type="text" name="name" id="contact-name" placeholder="Jane Doe" required maxlength="120" />
+      </label>
+      <label class="field-group">
+        <span>Your Email</span>
+        <input type="email" name="email" id="contact-email" placeholder="jane@example.com" required maxlength="180" />
+      </label>
+    </div>
+    <label class="field-group">
+      <span>Subject</span>
+      <input type="text" name="subject" id="contact-subject" placeholder="Internship / Project Collaboration" required maxlength="200" />
+    </label>
+    <label class="field-group">
+      <span>Message</span>
+      <textarea name="message" id="contact-message" rows="4" placeholder="Write your message here..." required maxlength="4000"></textarea>
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="open-project" id="contact-submit">Send Message</button>
+      <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</div>
+</div></section>
 
 <section class="section thank-you-section"><div class="container thank-you-grid">
 <div><h2 class="display-heading">Thank<br />You</h2></div>
-<div class="thank-you-meta"><p id="footer-note">Thanks for reading my portfolio.</p><a href="#cover" class="back-to-top">Back to top &uarr;</a></div>
+<div class="thank-you-meta">
+  <p id="footer-note">Thanks for reading my portfolio.</p>
+  <div class="footer-meta-row">
+    <span class="visitor-pill" id="visitor-counter" hidden>0 visits</span>
+    <a href="admin.html" class="admin-entry-link">Admin Dashboard</a>
+    <a href="#cover" class="back-to-top">Back to top &uarr;</a>
+  </div>
+</div>
 </div></section>
 </main>
 
 <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>
 <div class="modal-panel">
-<div class="modal-header"><div><span class="modal-index num" id="modal-project-index"></span><h3 class="modal-title" id="modal-project-title"></h3><p class="modal-subtitle" id="modal-project-subtitle"></p></div>
+<div class="modal-header"><div><div class="modal-badges"><span class="modal-index num" id="modal-project-index"></span><span class="modal-view-pill" id="modal-project-views" hidden></span></div><h3 class="modal-title" id="modal-project-title"></h3><p class="modal-subtitle" id="modal-project-subtitle"></p></div>
 <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">&times;</button></div>
 <div class="modal-body" id="modal-body"></div>
 <div class="modal-footer" id="modal-links"></div>
 </div></div>
 
-<script>
-// Profile links from the resume.
-const LINKS = { linkedin: "https://www.linkedin.com/in/sibin-zion-c-ds/", github: "https://github.com/SibinZion07" };
-for (const [key, url] of Object.entries(LINKS)) {
-  const el = document.getElementById(key + "-link");
-  if (!url) continue;
-  const a = document.createElement("a");
-  a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = el.textContent;
-  el.replaceWith(a);
-}
-const img = document.getElementById("profile-image");
-const useInitials = () => { const d = document.createElement("div"); d.className = "initials"; d.textContent = "SZ"; img.replaceWith(d); };
-img.addEventListener("error", useInitials);
-if (img.complete && !img.naturalWidth) useInitials();
-
-const modal = document.getElementById("project-modal");
-let opener;
-const closeModal = () => { modal.hidden = true; opener && opener.focus(); };
-document.querySelectorAll(".open-project").forEach(btn => btn.addEventListener("click", () => {
-  const card = btn.closest(".project");
-  opener = btn;
-  document.getElementById("modal-project-index").textContent = card.querySelector(".num").textContent;
-  document.getElementById("modal-project-title").textContent = card.querySelector("h3").textContent;
-  document.getElementById("modal-project-subtitle").textContent = card.querySelector("p").textContent;
-  document.getElementById("modal-body").replaceChildren(card.querySelector("template").content.cloneNode(true));
-  document.getElementById("modal-links").innerHTML = ["01", "02"].includes(card.querySelector(".num").textContent)
-    ? '<a href="' + LINKS.github + '" target="_blank" rel="noopener">View on GitHub</a>' : "";
-  modal.hidden = false;
-  document.getElementById("modal-close").focus();
-}));
-document.getElementById("modal-close").addEventListener("click", closeModal);
-modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
-
-const toggle = document.getElementById("nav-toggle"), menu = document.getElementById("primary-nav");
-toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", menu.classList.toggle("open")));
-const links = document.querySelectorAll(".nav-link");
-links.forEach(l => l.addEventListener("click", () => { menu.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }));
-const observer = new IntersectionObserver(entries => entries.forEach(en => {
-  if (en.isIntersecting) links.forEach(l => l.classList.toggle("is-active", l.dataset.section === en.target.id));
-}), { rootMargin: "-40% 0px -55% 0px" });
-document.querySelectorAll("[data-observe]").forEach(s => observer.observe(s));
-</script>
+<script src="app.js"></script>
 </body>
 </html>

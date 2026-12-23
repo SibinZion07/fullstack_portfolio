@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Admin | Sibin Zion C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-mark">Portfolio. Admin</a>
+      <nav class="admin-nav">
+        <a href="/" class="nav-link">View Live Portfolio</a>
+        <button type="button" id="logout-btn" class="btn-secondary" hidden>Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- Login View -->
+      <section id="login-section" class="card admin-login-box">
+        <h1 class="sub-heading" style="margin-bottom:8px;">Admin Sign In</h1>
+        <p style="margin-top:0;color:var(--ink-muted);font-size:0.9rem;">
+          Sign in with your <code>ADMIN_PASSWORD</code> to update portfolio sections and read contact messages.
+        </p>
+        <form id="login-form">
+          <label class="field-group">
+            <span>Admin Password</span>
+            <input type="password" id="admin-password" required placeholder="Enter admin password" />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="open-project">Sign In</button>
+            <p class="form-status" id="login-status" role="status"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- Authenticated Dashboard -->
+      <section id="dashboard-section" hidden>
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Portfolio Visits</span>
+            <span class="stat-value" id="stat-visits">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Featured Projects</span>
+            <span class="stat-value" id="stat-projects">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Unread Messages</span>
+            <span class="stat-value" id="stat-unread">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Current CGPA</span>
+            <span class="stat-value" id="stat-cgpa">—</span>
+          </div>
+        </div>
+
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="tab-btn is-active" data-tab="messages">Inbox Messages</button>
+          <button type="button" class="tab-btn" data-tab="profile">Profile &amp; Contact</button>
+          <button type="button" class="tab-btn" data-tab="projects">Projects</button>
+          <button type="button" class="tab-btn" data-tab="goals">Goals &amp; Interests</button>
+          <button type="button" class="tab-btn" data-tab="education">Education &amp; Skills</button>
+          <button type="button" class="tab-btn" data-tab="experience">Internships &amp; Certs</button>
+        </div>
+
+        <p class="form-status" id="global-status" style="margin-bottom:18px;" role="status"></p>
+
+        <!-- Tab 1: Inbox Messages -->
+        <div class="tab-panel" data-panel="messages">
+          <div id="messages-list" class="admin-list"></div>
+        </div>
+
+        <!-- Tab 2: Profile & Contact -->
+        <div class="tab-panel" data-panel="profile" hidden>
+          <form id="profile-form" class="card">
+            <h3>Personal Profile, CGPA &amp; Contact Links</h3>
+            <div class="form-grid">
+              <label class="field-group"><span>Full Name</span><input name="cover_name" required /></label>
+              <label class="field-group"><span>Cover Tagline</span><input name="cover_tagline" required /></label>
+              <label class="field-group"><span>Cover Location</span><input name="cover_location" required /></label>
+              <label class="field-group"><span>Greeting</span><input name="greeting" required /></label>
+              <label class="field-group"><span>Degree / Role</span><input name="role" required /></label>
+              <label class="field-group"><span>CGPA</span><input name="cgpa" required /></label>
+              <label class="field-group"><span>Portrait Path / URL</span><input name="image_url" required /></label>
+              <label class="field-group"><span>Email</span><input name="email" required /></label>
+              <label class="field-group"><span>LinkedIn URL</span><input name="linkedin_url" required /></label>
+              <label class="field-group"><span>GitHub URL</span><input name="github_url" required /></label>
+              <label class="field-group"><span>Contact Location</span><input name="location" required /></label>
+              <label class="field-group"><span>Contact Note</span><input name="contact_note" required /></label>
+            </div>
+            <label class="field-group"><span>About Me (Paragraph 1)</span><textarea name="about_p1" rows="3" required></textarea></label>
+            <label class="field-group"><span>About Me (Paragraph 2)</span><textarea name="about_p2" rows="3" required></textarea></label>
+            <div class="form-grid">
+              <label class="field-group"><span>Goals Intro</span><input name="goals_intro" required /></label>
+              <label class="field-group"><span>Interests Intro</span><input name="interests_intro" required /></label>
+              <label class="field-group"><span>Skills Intro</span><input name="skills_intro" required /></label>
+              <label class="field-group"><span>Internships Intro</span><input name="internships_intro" required /></label>
+            </div>
+            <button type="submit" class="open-project">Save Profile</button>
+          </form>
+        </div>
+
+        <!-- Tab 3: Projects -->
+        <div class="tab-panel" data-panel="projects" hidden>
+          <div class="admin-grid-2">
+            <form id="project-form" class="card">
+              <h3 id="project-form-heading">Add / Edit Featured Project</h3>
+              <input type="hidden" name="id" />
+              <div class="form-grid">
+                <label class="field-group"><span>Number (e.g. 04)</span><input name="num_label" required /></label>
+                <label class="field-group"><span>Sort Order</span><input type="number" name="sort_order" value="1" required /></label>
+              </div>
+              <label class="field-group"><span>Title</span><input name="title" required /></label>
+              <label class="field-group"><span>Subtitle</span><input name="subtitle" required /></label>
+              <label class="field-group"><span>Project Overview</span><textarea name="overview" rows="3" required></textarea></label>
+              <label class="field-group"><span>Tech Stack (comma-separated)</span><input name="tech_stack" placeholder="Python, FastAPI, PostgreSQL" required /></label>
+              <label class="field-group"><span>Methodology</span><textarea name="methodology" rows="3" required></textarea></label>
+              <label class="field-group"><span>Result</span><textarea name="result" rows="2" required></textarea></label>
+              <div class="form-grid">
+                <label class="field-group"><span>GitHub URL (optional)</span><input name="github_url" /></label>
+                <label class="field-group"><span>Demo URL (optional)</span><input name="demo_url" /></label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="open-project">Save Project</button>
+                <button type="button" id="project-reset" class="btn-secondary">Clear</button>
+              </div>
+            </form>
+            <div id="projects-admin-list" class="admin-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Goals & Interests -->
+        <div class="tab-panel" data-panel="goals" hidden>
+          <div class="admin-grid-2">
+            <div>
+              <form id="goal-form" class="card" style="margin-bottom:20px;">
+                <h3>Add / Edit Academic Goal</h3>
+                <input type="hidden" name="id" />
+                <div class="form-grid">
+                  <label class="field-group"><span>Number</span><input name="num_label" required /></label>
+                  <label class="field-group"><span>Order</span><input type="number" name="sort_order" value="1" required /></label>
+                </div>
+                <label class="field-group"><span>Title</span><input name="title" required /></label>
+                <label class="field-group"><span>Description</span><textarea name="description" rows="2" required></textarea></label>
+                <div class="form-actions">
+                  <button type="submit" class="open-project">Save Goal</button>
+                  <button type="button" id="goal-reset" class="btn-secondary">Clear</button>
+                </div>
+              </form>
+              <div id="goals-admin-list" class="admin-list"></div>
+            </div>
+
+            <div>
+              <form id="interest-form" class="card" style="margin-bottom:20px;">
+                <h3>Add / Edit Area of Interest</h3>
+                <input type="hidden" name="id" />
+                <div class="form-grid">
+                  <label class="field-group"><span>Number</span><input name="num_label" required /></label>
+                  <label class="field-group"><span>Order</span><input type="number" name="sort_order" value="1" required /></label>
+                </div>
+                <label class="field-group"><span>Title</span><input name="title" required /></label>
+                <label class="field-group"><span>Description</span><textarea name="description" rows="2" required></textarea></label>
+                <div class="form-actions">
+                  <button type="submit" class="open-project">Save Interest</button>
+                  <button type="button" id="interest-reset" class="btn-secondary">Clear</button>
+                </div>
+              </form>
+              <div id="interests-admin-list" class="admin-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Education & Skills -->
+        <div class="tab-panel" data-panel="education" hidden>
+          <div class="admin-grid-2">
+            <div>
+              <form id="education-form" class="card" style="margin-bottom:20px;">
+                <h3>Add / Edit Education</h3>
+                <input type="hidden" name="id" />
+                <label class="field-group"><span>Degree</span><input name="degree" required /></label>
+                <label class="field-group"><span>Institution</span><input name="institution" required /></label>
+                <div class="form-grid">
+                  <label class="field-group"><span>Period</span><input name="period" required /></label>
+                  <label class="field-group"><span>CGPA</span><input name="cgpa" required /></label>
+                </div>
+                <label class="field-group"><span>Coursework (comma-separated)</span><textarea name="coursework" rows="3"></textarea></label>
+                <label class="field-group"><span>Order</span><input type="number" name="sort_order" value="1" required /></label>
+                <div class="form-actions">
+                  <button type="submit" class="open-project">Save Education</button>
+                  <button type="button" id="education-reset" class="btn-secondary">Clear</button>
+                </div>
+              </form>
+              <div id="education-admin-list" class="admin-list"></div>
+            </div>
+
+            <div>
+              <form id="skill-form" class="card" style="margin-bottom:20px;">
+                <h3>Add / Edit Skill Category</h3>
+                <input type="hidden" name="id" />
+                <div class="form-grid">
+                  <label class="field-group"><span>Category</span><input name="category" required /></label>
+                  <label class="field-group"><span>Order</span><input type="number" name="sort_order" value="1" required /></label>
+                </div>
+                <label class="field-group"><span>Skills (comma-separated)</span><textarea name="skills" rows="3" required></textarea></label>
+                <div class="form-actions">
+                  <button type="submit" class="open-project">Save Skill Category</button>
+                  <button type="button" id="skill-reset" class="btn-secondary">Clear</button>
+                </div>
+              </form>
+              <div id="skills-admin-list" class="admin-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 6: Internships & Certifications -->
+        <div class="tab-panel" data-panel="experience" hidden>
+          <div class="admin-grid-2">
+            <div>
+              <form id="internship-form" class="card" style="margin-bottom:20px;">
+                <h3>Add / Edit Internship</h3>
+                <input type="hidden" name="id" />
+                <div class="form-grid">
+                  <label class="field-group"><span>Year</span><input name="year" required /></label>
+                  <label class="field-group"><span>Order</span><input type="number" name="sort_order" value="1" required /></label>
+                </div>
+                <label class="field-group"><span>Role</span><input name="role" required /></label>
+                <label class="field-group"><span>Organization &amp; Dates</span><input name="organization" required /></label>
+                <label class="field-group"><span>Bullet Points (one per line)</span><textarea name="bullets" rows="3"></textarea></label>
+                <div class="form-actions">
+                  <button type="submit" class="open-project">Save Internship</button>
+                  <button type="button" id="internship-reset" class="btn-secondary">Clear</button>
+                </div>
+              </form>
+              <div id="internships-admin-list" class="admin-list"></div>
+            </div>
+
+            <div>
+              <form id="cert-form" class="card" style="margin-bottom:20px;">
+                <h3>Add / Edit Certification</h3>
+                <input type="hidden" name="id" />
+                <label class="field-group"><span>Title</span><input name="title" required /></label>
+                <label class="field-group"><span>Issuer</span><input name="issuer" required /></label>
+                <div class="form-grid">
+                  <label class="field-group"><span>Date</span><input name="issued_date" required /></label>
+                  <label class="field-group"><span>Order</span><input type="number" name="sort_order" value="1" required /></label>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="open-project">Save Certification</button>
+                  <button type="button" id="cert-reset" class="btn-secondary">Clear</button>
+                </div>
+              </form>
+              <div id="certs-admin-list" class="admin-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const TOKEN_KEY = "portfolio_admin_token";
+      const loginSection = document.getElementById("login-section");
+      const dashboardSection = document.getElementById("dashboard-section");
+      const logoutBtn = document.getElementById("logout-btn");
+      const loginStatus = document.getElementById("login-status");
+      const globalStatus = document.getElementById("global-status");
+
+      let state = { portfolio: null, messages: [] };
+
+      const getToken = () => sessionStorage.getItem(TOKEN_KEY);
+      const setStatus = (msg, isError = false) => {
+        globalStatus.className = `form-status ${isError ? "is-error" : "is-success"}`;
+        globalStatus.textContent = msg;
+      };
+
+      const esc = (v) => {
+        const d = document.createElement("div");
+        d.textContent = v ?? "";
+        return d.innerHTML;
+      };
+
+      const apiFetch = async (url, options = {}) => {
+        const token = getToken();
+        const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+        if (token) headers.Authorization = `Bearer ${token}`;
+        const res = await fetch(url, { ...options, headers });
+        if (res.status === 401) {
+          sessionStorage.removeItem(TOKEN_KEY);
+          showLogin("Session expired. Please sign in again.");
+          throw new Error("Unauthorized");
+        }
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || "Request failed");
+        }
+        if (res.status === 204) return null;
+        return res.json();
+      };
+
+      const showLogin = (msg = "") => {
+        loginSection.hidden = false;
+        dashboardSection.hidden = true;
+        logoutBtn.hidden = true;
+        if (msg) {
+          loginStatus.className = "form-status is-error";
+          loginStatus.textContent = msg;
+        }
+      };
+
+      const showDashboard = async () => {
+        loginSection.hidden = true;
+        dashboardSection.hidden = false;
+        logoutBtn.hidden = false;
+        await refreshAll();
+      };
+
+      const refreshAll = async () => {
+        const [portfolio, messages] = await Promise.all([
+          apiFetch("/api/portfolio"),
+          apiFetch("/api/admin/messages"),
+        ]);
+        state = { portfolio, messages };
+        renderDashboard();
+      };
+
+      const populateForm = (formId, obj, transforms = {}) => {
+        const form = document.getElementById(formId);
+        if (!form || !obj) return;
+        Array.from(form.elements).forEach((el) => {
+          if (!el.name) return;
+          const val = obj[el.name];
+          el.value = transforms[el.name] ? transforms[el.name](val) : (val ?? "");
+        });
+      };
+
+      const renderDashboard = () => {
+        const { portfolio, messages } = state;
+        const profile = portfolio.profile || {};
+        document.getElementById("stat-visits").textContent = profile.visitor_count ?? 0;
+        document.getElementById("stat-projects").textContent = (portfolio.projects || []).length;
+        document.getElementById("stat-unread").textContent = messages.filter((m) => !m.is_read).length;
+        document.getElementById("stat-cgpa").textContent = profile.cgpa || "—";
+
+        populateForm("profile-form", profile);
+
+        // Messages
+        const msgList = document.getElementById("messages-list");
+        msgList.innerHTML = messages.length
+          ? messages
+              .map(
+                (m) => `
+              <article class="admin-item-card">
+                <div class="admin-item-head">
+                  <div>
+                    <strong>${esc(m.subject)}</strong>
+                    <div style="font-size:0.86rem;color:var(--ink-muted);">
+                      From ${esc(m.name)} (${esc(m.email)}) &bull; ${new Date(m.created_at).toLocaleString()}
+                    </div>
+                  </div>
+                  ${m.is_read ? "" : '<span class="unread-badge">NEW</span>'}
+                </div>
+                <p style="margin:12px 0 0;">${esc(m.message)}</p>
+                <div class="admin-item-actions">
+                  <button type="button" class="btn-secondary" data-toggle-read="${m.id}" data-read="${!m.is_read}">
+                    ${m.is_read ? "Mark Unread" : "Mark Read"}
+                  </button>
+                  <button type="button" class="btn-danger" data-del-endpoint="/api/admin/messages/${m.id}">Delete</button>
+                </div>
+              </article>`
+              )
+              .join("")
+          : '<div class="card">No contact messages yet.</div>';
+
+        // Projects
+        document.getElementById("projects-admin-list").innerHTML = (portfolio.projects || [])
+          .map(
+            (p) => `
+          <article class="admin-item-card">
+            <div class="admin-item-head">
+              <div><strong>${esc(p.num_label)} — ${esc(p.title)}</strong><div style="font-size:0.85rem;color:var(--ink-muted);">${esc(p.subtitle)}</div></div>
+              <span class="project-views">${p.views_count} views</span>
+            </div>
+            <div class="admin-item-actions">
+              <button type="button" class="btn-secondary" data-edit="project" data-id="${p.id}">Edit</button>
+              <button type="button" class="btn-danger" data-del-endpoint="/api/admin/projects/${p.id}">Delete</button>
+            </div>
+          </article>`
+          )
+          .join("");
+
+        // Goals & Interests
+        document.getElementById("goals-admin-list").innerHTML = (portfolio.goals || [])
+          .map(
+            (g) => `
+          <article class="admin-item-card">
+            <strong>${esc(g.num_label)} — ${esc(g.title)}</strong>
+            <p style="margin:6px 0 0;font-size:0.9rem;">${esc(g.description)}</p>
+            <div class="admin-item-actions">
+              <button type="button" class="btn-secondary" data-edit="goal" data-id="${g.id}">Edit</button>
+              <button type="button" class="btn-danger" data-del-endpoint="/api/admin/goals/${g.id}">Delete</button>
+            </div>
+          </article>`
+          )
+          .join("");
+
+        document.getElementById("interests-admin-list").innerHTML = (portfolio.interests || [])
+          .map(
+            (i) => `
+          <article class="admin-item-card">
+            <strong>${esc(i.num_label)} — ${esc(i.title)}</strong>
+            <p style="margin:6px 0 0;font-size:0.9rem;">${esc(i.description)}</p>
+            <div class="admin-item-actions">
+              <button type="button" class="btn-secondary" data-edit="interest" data-id="${i.id}">Edit</button>
+              <button type="button" class="btn-danger" data-del-endpoint="/api/admin/interests/${i.id}">Delete</button>
+            </div>
+          </article>`
+          )
+          .join("");
+
+        // Education & Skills
+        document.getElementById("education-admin-list").innerHTML = (portfolio.education || [])
+          .map(
+            (ed) => `
+          <article class="admin-item-card">
+            <strong>${esc(ed.degree)}</strong>
+            <div style="font-size:0.86rem;color:var(--ink-muted);">${esc(ed.institution)} &bull; ${esc(ed.period)} &bull; CGPA ${esc(ed.cgpa)}</div>
+            <div class="admin-item-actions">
+              <button type="button" class="btn-secondary" data-edit="education" data-id="${ed.id}">Edit</button>
+              <button type="button" class="btn-danger" data-del-endpoint="/api/admin/education/${ed.id}">Delete</button>
+            </div>
+          </article>`
+          )
+          .join("");
+
+        document.getElementById("skills-admin-list").innerHTML = (portfolio.skills || [])
+          .map(
+            (s) => `
+          <article class="admin-item-card">
+            <strong>${esc(s.category)}</strong>
+            <div style="font-size:0.86rem;color:var(--ink-muted);margin-top:4px;">${esc((s.skills || []).join(", "))}</div>
+            <div class="admin-item-actions">
+              <button type="button" class="btn-secondary" data-edit="skill" data-id="${s.id}">Edit</button>
+              <button type="button" class="btn-danger" data-del-endpoint="/api/admin/skills/${s.id}">Delete</button>
+            </div>
+          </article>`
+          )
+          .join("");
+
+        // Internships & Certifications
+        document.getElementById("internships-admin-list").innerHTML = (portfolio.internships || [])
+          .map(
+            (n) => `
+          <article class="admin-item-card">
+            <strong>${esc(n.year)} — ${esc(n.role)}</strong>
+            <div style="font-size:0.86rem;color:var(--ink-muted);">${esc(n.organization)}</div>
+            <div class="admin-item-actions">
+              <button type="button" class="btn-secondary" data-edit="internship" data-id="${n.id}">Edit</button>
+              <button type="button" class="btn-danger" data-del-endpoint="/api/admin/internships/${n.id}">Delete</button>
+            </div>
+          </article>`
+          )
+          .join("");
+
+        document.getElementById("certs-admin-list").innerHTML = (portfolio.certifications || [])
+          .map(
+            (c) => `
+          <article class="admin-item-card">
+            <strong>${esc(c.title)}</strong>
+            <div style="font-size:0.86rem;color:var(--ink-muted);">${esc(c.issuer)} &bull; ${esc(c.issued_date)}</div>
+            <div class="admin-item-actions">
+              <button type="button" class="btn-secondary" data-edit="cert" data-id="${c.id}">Edit</button>
+              <button type="button" class="btn-danger" data-del-endpoint="/api/admin/certifications/${c.id}">Delete</button>
+            </div>
+          </article>`
+          )
+          .join("");
+      };
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          document.querySelectorAll(".tab-panel").forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== btn.dataset.tab;
+          });
+        });
+      });
+
+      // Login & Logout
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        loginStatus.textContent = "Signing in...";
+        loginStatus.className = "form-status";
+        try {
+          const password = document.getElementById("admin-password").value;
+          const res = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ password }),
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.detail || "Invalid password");
+          }
+          const data = await res.json();
+          sessionStorage.setItem(TOKEN_KEY, data.access_token);
+          document.getElementById("admin-password").value = "";
+          loginStatus.textContent = "";
+          await showDashboard();
+        } catch (err) {
+          loginStatus.className = "form-status is-error";
+          loginStatus.textContent = err.message;
+        }
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        sessionStorage.removeItem(TOKEN_KEY);
+        showLogin("Signed out.");
+      });
+
+      // Profile save
+      document.getElementById("profile-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const body = Object.fromEntries(new FormData(e.target).entries());
+        try {
+          await apiFetch("/api/admin/profile", { method: "PUT", body: JSON.stringify(body) });
+          setStatus("Profile updated.");
+          await refreshAll();
+        } catch (err) {
+          setStatus(err.message, true);
+        }
+      });
+
+      // Generic CRUD form handler
+      const bindCrudForm = (formId, resetId, endpoint, transformBody) => {
+        const form = document.getElementById(formId);
+        document.getElementById(resetId)?.addEventListener("click", () => {
+          form.reset();
+          form.elements.id.value = "";
+        });
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const raw = Object.fromEntries(new FormData(form).entries());
+          const id = raw.id;
+          delete raw.id;
+          if ("sort_order" in raw) raw.sort_order = Number(raw.sort_order || 0);
+          const payload = transformBody ? transformBody(raw) : raw;
+          try {
+            await apiFetch(id ? `${endpoint}/${id}` : endpoint, {
+              method: id ? "PUT" : "POST",
+              body: JSON.stringify(payload),
+            });
+            form.reset();
+            form.elements.id.value = "";
+            setStatus("Saved successfully.");
+            await refreshAll();
+          } catch (err) {
+            setStatus(err.message, true);
+          }
+        });
+      };
+
+      const splitCsv = (s) => (s || "").split(",").map((x) => x.trim()).filter(Boolean);
+      const splitLines = (s) => (s || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+
+      bindCrudForm("project-form", "project-reset", "/api/admin/projects", (r) => ({
+        ...r,
+        tech_stack: splitCsv(r.tech_stack),
+      }));
+      bindCrudForm("goal-form", "goal-reset", "/api/admin/goals");
+      bindCrudForm("interest-form", "interest-reset", "/api/admin/interests");
+      bindCrudForm("education-form", "education-reset", "/api/admin/education", (r) => ({
+        ...r,
+        coursework: splitCsv(r.coursework),
+      }));
+      bindCrudForm("skill-form", "skill-reset", "/api/admin/skills", (r) => ({
+        ...r,
+        skills: splitCsv(r.skills),
+      }));
+      bindCrudForm("internship-form", "internship-reset", "/api/admin/internships", (r) => ({
+        ...r,
+        bullets: splitLines(r.bullets),
+      }));
+      bindCrudForm("cert-form", "cert-reset", "/api/admin/certifications");
+
+      // Delegated clicks for Edit, Delete, Mark Read
+      dashboardSection.addEventListener("click", async (e) => {
+        const toggleBtn = e.target.closest("[data-toggle-read]");
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.toggleRead;
+          const is_read = toggleBtn.dataset.read === "true";
+          await apiFetch(`/api/admin/messages/${id}/read`, {
+            method: "PATCH",
+            body: JSON.stringify({ is_read }),
+          });
+          await refreshAll();
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-del-endpoint]");
+        if (delBtn) {
+          await apiFetch(delBtn.dataset.delEndpoint, { method: "DELETE" });
+          setStatus("Deleted.");
+          await refreshAll();
+          return;
+        }
+
+        const editBtn = e.target.closest("[data-edit]");
+        if (editBtn) {
+          const id = Number(editBtn.dataset.id);
+          const type = editBtn.dataset.edit;
+          const p = state.portfolio;
+          if (type === "project") {
+            populateForm("project-form", p.projects.find((x) => x.id === id), {
+              tech_stack: (v) => (v || []).join(", "),
+            });
+          } else if (type === "goal") {
+            populateForm("goal-form", p.goals.find((x) => x.id === id));
+          } else if (type === "interest") {
+            populateForm("interest-form", p.interests.find((x) => x.id === id));
+          } else if (type === "education") {
+            populateForm("education-form", p.education.find((x) => x.id === id), {
+              coursework: (v) => (v || []).join(", "),
+            });
+          } else if (type === "skill") {
+            populateForm("skill-form", p.skills.find((x) => x.id === id), {
+              skills: (v) => (v || []).join(", "),
+            });
+          } else if (type === "internship") {
+            populateForm("internship-form", p.internships.find((x) => x.id === id), {
+              bullets: (v) => (v || []).join("\n"),
+            });
+          } else if (type === "cert") {
+            populateForm("cert-form", p.certifications.find((x) => x.id === id));
+          }
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        }
+      });
+
+      if (getToken()) {
+        showDashboard().catch(() => showLogin());
+      } else {
+        showLogin();
+      }
+    })();
+  </script>
+</body>
+</html>

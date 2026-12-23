@@ -1,3 +1,13 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+wix-drag-drop-site/
+
+.env
+*.db
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
